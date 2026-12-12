@@ -1,0 +1,12 @@
+{
+  "name": "agentic-toolkit",
+  "description": "Claude Code plugins from Agentic Toolkit",
+  "owner": { "name": "Adam Chan" },
+  "plugins": [
+    {
+      "name": "dispatch-brief-gate",
+      "source": "./plugins/dispatch-brief-gate",
+      "description": "Blocks sub-agent and session dispatches whose brief is not self-contained."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "dispatch-brief-gate",
+  "version": "1.0.0",
+  "description": "Blocks sub-agent and session dispatches whose brief is not self-contained (goal, scope, sources, progress, permissions, first step, completion, stop, return). English and Traditional Chinese.",
+  "author": { "name": "Adam Chan" },
+  "repository": "https://github.com/Adamchanadam/agentic-toolkit",
+  "keywords": ["hooks", "subagent", "delegation", "brief"]
+}

@@ -1,15 +1,24 @@
-# `agentic-skills-center` 目錄規格
+# `agentic-toolkit` 目錄規格
 
 ## 目標
 
-`agentic-skills-center` 是公開、可持續維護的 skills 集合。它不是某個本機專案的事故紀錄，也不是個人操作日誌。
+`agentic-toolkit` 是公開、可持續維護的 AI agent 工具集合，包括 skill、hook 及 plugin。它不是某個本機專案的事故紀錄，也不是個人操作日誌。
 
-每個 skill 必須能獨立理解、獨立安裝、獨立驗收。公共內容不得依賴私人路徑、私人任務名稱、一次性事故用語或特定對話歷史。
+每個 skill 及 plugin 必須能獨立理解、獨立安裝、獨立驗收。公共內容不得依賴私人路徑、私人任務名稱、一次性事故用語或特定對話歷史。
 
 ## 建議根目錄
 
 ```text
-agentic-skills-center/
+agentic-toolkit/
+  .claude-plugin/
+    marketplace.json      # Claude Code marketplace，列出 plugins/ 內每個 plugin
+  plugins/
+    <plugin-id>/
+      .claude-plugin/
+        plugin.json       # name 須與 marketplace.json 的條目相同
+      hooks/
+        hooks.json        # 路徑用 ${CLAUDE_PLUGIN_ROOT}，不寫私人絕對路徑
+        <script>
   README.md
   LICENSE
   CONTRIBUTING.md
@@ -222,3 +231,9 @@ skills/agent-execution-retrospective/
 ```
 
 日後新增 skill 時，放在 `skills/<skill-id>/`，並按上述結構在 README 補上介紹。
+
+## Plugin
+
+只適用於 Claude Code 的 hook、指令等，打包成 plugin 放在 `plugins/<plugin-id>/`，並在 `.claude-plugin/marketplace.json` 加一個條目（`source` 寫 `./plugins/<plugin-id>`）。README 介紹沿用 skill 的同一結構，並寫明只限 Claude Code。
+
+公開前執行 `claude plugin validate plugins/<plugin-id>` 及 `claude plugin validate .`，兩者都要通過。hook 不得讀取或印出環境變數的值；可用環境變數作開關，但只按名稱讀取指定的變數。

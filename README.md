@@ -1,6 +1,15 @@
-# Agentic Skills Center
+# Agentic Toolkit
 
-三個給 AI agent（例如 Codex、Claude Code）用的 skill。skill 是一個寫好工作方法的資料夾：裝好後，AI 遇到對應的工作，就照這套方法做。每個 skill 都針對直接叫 AI 做時常見的不足，並寫明它在甚麼情況下不應出手。
+給 AI agent 用的通用工具：skill、hook 及 plugin。每件都針對直接叫 AI 做時常見的不足，並寫明它在甚麼情況下不應出手。
+
+| 類型 | 是甚麼 | 適用工具 |
+| --- | --- | --- |
+| Skill | 寫好工作方法的資料夾：裝好後，AI 遇到對應的工作，就照這套方法做 | Codex、Claude Code |
+| Plugin | Claude Code 的安裝包，可以帶 hook：在 AI 執行某些動作前自動檢查，不合要求就擋下 | Claude Code |
+
+**Skill：** [AI Review Loop](#-ai-review-loop審完改完再核對是否真的改好了)、[Agent Execution Retrospective](#-agent-execution-retrospectiveai-做錯了找出下次怎樣避免)、[Content-Led Interactive Web](#-content-led-interactive-web網站由你的內容出發不套模板)
+
+**Plugin：** [Dispatch Brief Gate](#-dispatch-brief-gate派工給另一個-ai-前先檢查說明夠不夠完整)
 
 ## 🔎 AI Review Loop：審完、改完，再核對是否真的改好了
 
@@ -54,19 +63,46 @@ AI 剛做完、中途停下或做壞一件工作時，你說一句「檢討這�
 
 **不適合：** 修小 bug、只做網站上的單一元件、照抄現有網站的版面。
 
-## 安裝
+## 🚦 Dispatch Brief Gate：派工給另一個 AI 前，先檢查說明夠不夠完整
+
+Claude Code 把工作交給子代理或新 session 時，收件的 AI 看不到原本的對話，只看到派工說明。說明漏了範圍、來源或停止條件，它就會猜，做錯或白做。這個 plugin 在每次派工前自動檢查說明，缺項就擋下，並列出要補甚麼。
+
+**和直接派工有甚麼不同：**
+
+- **派新工作要寫齊九項：** 目標、範圍及排除、要讀的來源、現況及進度、權限、第一步、完成標準、停止條件、交回甚麼。某項真的不適用，寫一句「權限：只讀」之類就可以。
+- **審閱類派工另有要求：** 要求每項發現附證據（出處或檔案行號）及寫明影響。
+- **續派訊息不准寫「按上文」：** 收件者看不到「上文」，要把所指的內容寫出來。
+- **中英文都認得：** 擋下時的說明跟隨派工說明的語言。
+
+**適合：** 經常用 Claude Code 派子代理、開新 session 或分工給多個 AI 的人。
+
+**不適合：** 想判斷派工說明寫得好不好。它只按字眼檢查，只能發現某項完全沒寫，看不出寫得夠不夠。Codex、Antigravity 及 claude.ai 網頁版不適用。
+
+**設定：** 設環境變數 `DISPATCH_BRIEF_GATE=off` 可以暫停檢查；`DISPATCH_BRIEF_GATE_LANG=en` 或 `zh` 可以固定說明的語言。要用 `node` 執行，電腦要已安裝 Node.js。
+
+## 安裝 skill
 
 按你用的工具，把其中一句交給你的 AI agent：
 
 - Claude Code：
 
-  > 請把 https://github.com/Adamchanadam/agentic-skills-center/tree/main/skills/ai-review-loop 這個 skill 資料夾安裝到 `~/.claude/skills/`。
+  > 請把 https://github.com/Adamchanadam/agentic-toolkit/tree/main/skills/ai-review-loop 這個 skill 資料夾安裝到 `~/.claude/skills/`。
 
 - Codex：
 
-  > 請把 https://github.com/Adamchanadam/agentic-skills-center/tree/main/skills/ai-review-loop 這個 skill 資料夾安裝到 `~/.agents/skills/`。
+  > 請把 https://github.com/Adamchanadam/agentic-toolkit/tree/main/skills/ai-review-loop 這個 skill 資料夾安裝到 `~/.agents/skills/`。
 
 要裝另一個 skill，把網址最後的 `ai-review-loop` 換成 `agent-execution-retrospective` 或 `content-led-interactive-web`。裝好後開一個新對話，輸入 `/`（Claude Code）或 `$`（Codex），清單見到該 skill 的名稱，就是裝好了。
+
+## 安裝 plugin（Claude Code）
+
+在 Claude Code 輸入：
+
+```text
+/plugin install dispatch-brief-gate --marketplace Adamchanadam/agentic-toolkit
+```
+
+輸入 `/plugin` 可以查看、停用或移除已裝的 plugin。
 
 ## 第一次使用
 
@@ -84,4 +120,4 @@ AI Review Loop 要輸入指令才會啟動，例如：
 
 ## 回報問題
 
-請到 [Issues](https://github.com/Adamchanadam/agentic-skills-center/issues) 開一個新 issue，寫明：你原本叫 AI 做甚麼、哪個 skill 錯誤啟動或應該啟動卻沒有、你期望它怎樣做，以及這會不會在同類任務重複發生。
+請到 [Issues](https://github.com/Adamchanadam/agentic-toolkit/issues) 開一個新 issue，寫明：你原本叫 AI 做甚麼、哪個 skill 或 plugin 錯誤啟動或應該啟動卻沒有、你期望它怎樣做，以及這會不會在同類任務重複發生。
