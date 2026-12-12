@@ -27,6 +27,12 @@ Claude Code 把工作交給子代理或新 session 時，收件的 AI 看不到�
 
 **設定：** 擋下時的說明會跟着派工說明用中文或英文。設環境變數 `DISPATCH_BRIEF_GATE=off` 可以暫停檢查；`DISPATCH_BRIEF_GATE_LANG=en` 或 `zh` 可以固定說明的語言。要用 `node` 執行，電腦要已安裝 Node.js。
 
+**安裝：** 在 Claude Code 輸入下面一行。之後輸入 `/plugin` 可以查看、停用或移除。
+
+```text
+/plugin install dispatch-brief-gate --marketplace Adamchanadam/agentic-toolkit
+```
+
 ## 🔎 AI Review Loop：審完、改完，再核對是否真的改好了
 
 直接叫 AI 審查，它會即場指出問題；改完再問一次，很難分清問題是真的解決了，還是換了個樣子留下來。AI Review Loop 先定好判斷標準（由 AI 按你的材料草擬，你可以修改），再找出問題根源、提出最小修改，然後用同一批檢查重跑。它不能保證 AI 不出錯，但修改前後的結果可以對照，也可以再跑一次。
@@ -93,17 +99,7 @@ AI 剛做完、中途停下或做壞一件工作時，你說一句「檢討這�
 
 要裝另一個 skill，把網址最後的 `ai-review-loop` 換成 `agent-execution-retrospective` 或 `content-led-interactive-web`。裝好後開一個新對話，輸入 `/`（Claude Code）或 `$`（Codex），清單見到該 skill 的名稱，就是裝好了。
 
-## 安裝 plugin（Claude Code）
-
-在 Claude Code 輸入：
-
-```text
-/plugin install dispatch-brief-gate --marketplace Adamchanadam/agentic-toolkit
-```
-
-輸入 `/plugin` 可以查看、停用或移除已裝的 plugin。
-
-## 第一次使用
+## 第一次使用 skill
 
 AI Review Loop 要輸入指令才會啟動，例如：
 
