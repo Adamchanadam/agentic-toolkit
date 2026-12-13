@@ -1,6 +1,6 @@
 # Agentic Toolkit
 
-我平時自己會用的 AI agent 工具，包括 skill、hook 和 plugin。每件都寫明它解決甚麼問題，以及甚麼時候不該用。每一節由介紹到安裝都寫在一起，只看你要的那一節就夠。
+我平時自己會用的 AI agent 工具，包括 skill、hook 和 plugin。每件都寫明它解決甚麼問題，以及甚麼時候不該用。
 
 | 類型 | 是甚麼 | 適用工具 |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Claude Code 把工作交給子代理或新 session 時，收件的 AI 看不到�
 
 **不適合：** 用來判斷派工說明寫得好不好。它只看字眼，只能發現某項完全沒寫。它也只在 Claude Code 生效，Codex、Antigravity 和 claude.ai 網頁版都用不到。
 
-**怎樣用：** 裝好後自動生效，不用輸入指令。擋下時的說明會跟着派工說明用中文或英文。設環境變數 `DISPATCH_BRIEF_GATE=off` 可以暫停檢查；`DISPATCH_BRIEF_GATE_LANG=en` 或 `zh` 可以固定說明的語言。
+**怎樣用：** 裝好後自動生效，不用輸入指令。派工說明用中文，擋下時就用中文回覆；用英文，就用英文回覆。設環境變數 `DISPATCH_BRIEF_GATE=off` 可以暫停檢查；`DISPATCH_BRIEF_GATE_LANG=en` 或 `zh` 可以固定說明的語言。
 
 **安裝：** 電腦要已安裝 Node.js。在 Claude Code 輸入下面一行，之後輸入 `/plugin` 可以查看、停用或移除。
 
