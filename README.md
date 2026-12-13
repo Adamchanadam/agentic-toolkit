@@ -1,6 +1,6 @@
 # Agentic Toolkit
 
-我平時自己會用的 AI agent 工具，包括 skill、hook 和 plugin。每件都寫明它解決甚麼問題，以及甚麼時候不該用。
+我平時自己會用的 AI agent 工具，包括 skill、hook 和 plugin。每件都寫明它解決甚麼問題，以及甚麼時候不該用。每一節由介紹到安裝都寫在一起，只看你要的那一節就夠。
 
 | 類型 | 是甚麼 | 適用工具 |
 | --- | --- | --- |
@@ -25,9 +25,9 @@ Claude Code 把工作交給子代理或新 session 時，收件的 AI 看不到�
 
 **不適合：** 用來判斷派工說明寫得好不好。它只看字眼，只能發現某項完全沒寫。它也只在 Claude Code 生效，Codex、Antigravity 和 claude.ai 網頁版都用不到。
 
-**設定：** 擋下時的說明會跟着派工說明用中文或英文。設環境變數 `DISPATCH_BRIEF_GATE=off` 可以暫停檢查；`DISPATCH_BRIEF_GATE_LANG=en` 或 `zh` 可以固定說明的語言。要用 `node` 執行，電腦要已安裝 Node.js。
+**怎樣用：** 裝好後自動生效，不用輸入指令。擋下時的說明會跟着派工說明用中文或英文。設環境變數 `DISPATCH_BRIEF_GATE=off` 可以暫停檢查；`DISPATCH_BRIEF_GATE_LANG=en` 或 `zh` 可以固定說明的語言。
 
-**安裝：** 在 Claude Code 輸入下面一行。之後輸入 `/plugin` 可以查看、停用或移除。
+**安裝：** 電腦要已安裝 Node.js。在 Claude Code 輸入下面一行，之後輸入 `/plugin` 可以查看、停用或移除。
 
 ```text
 /plugin install dispatch-brief-gate --marketplace Adamchanadam/agentic-toolkit
@@ -59,7 +59,20 @@ Claude Code 把工作交給子代理或新 session 時，收件的 AI 看不到�
 
 **不適合：** 審查程式碼、測試軟件、除錯（用 Claude Code 等工具本身的審查和測試功能）；法律、醫療、稅務的最終判斷（它只整理問題和要問專家的問題，不下結論）；寫標題這類純創作，或改錯字這類低風險小事（直接完成或給意見就夠）。它只會給你修改建議，你同意後才會改動原本的文件。
 
-**怎樣啟動：** 它不會自動啟動，免得 AI 在其他工作（例如寫程式的項目）自行套用這套方法。要用時，Claude Code 輸入 `/ai-review-loop`，Codex 輸入 `$ai-review-loop`，後面接你的要求。
+**怎樣用：** 它不會自動啟動，免得 AI 在其他工作（例如寫程式的項目）自行套用這套方法。要用時輸入指令，後面接你的要求：
+
+- Claude Code：`/ai-review-loop 審查這份新聞稿，讀者是現有客戶。`
+- Codex：`$ai-review-loop 審查這份新聞稿，讀者是現有客戶。`
+
+**安裝：** 把其中一句交給你的 AI agent。裝好後開一個新對話，輸入 `/`（Claude Code）或 `$`（Codex），清單見到 `ai-review-loop` 就是裝好了。
+
+- Claude Code：
+
+  > 請把 https://github.com/Adamchanadam/agentic-toolkit/tree/main/skills/ai-review-loop 這個 skill 資料夾安裝到 `~/.claude/skills/`。
+
+- Codex：
+
+  > 請把 https://github.com/Adamchanadam/agentic-toolkit/tree/main/skills/ai-review-loop 這個 skill 資料夾安裝到 `~/.agents/skills/`。
 
 ## 🔁 Agent Execution Retrospective：AI 做錯了，找出下次怎樣避免
 
@@ -73,6 +86,18 @@ AI 剛做完、中途停下或做壞一件工作時，你說一句「檢討這�
 
 **不適合：** 查進度、比較方案、決定重做還是繼續、檢查工具是否故障、修改做出來的成品，以及團隊檢討或事故報告。
 
+**怎樣用：** 用平常說話的方式叫就可以，例如「檢討這次 AI 執行有甚麼做錯，最多給兩項改善。」也可以直接指名：Claude Code 輸入 `/agent-execution-retrospective`，Codex 輸入 `$agent-execution-retrospective`。
+
+**安裝：** 把其中一句交給你的 AI agent。裝好後開一個新對話，輸入 `/`（Claude Code）或 `$`（Codex），清單見到 `agent-execution-retrospective` 就是裝好了。
+
+- Claude Code：
+
+  > 請把 https://github.com/Adamchanadam/agentic-toolkit/tree/main/skills/agent-execution-retrospective 這個 skill 資料夾安裝到 `~/.claude/skills/`。
+
+- Codex：
+
+  > 請把 https://github.com/Adamchanadam/agentic-toolkit/tree/main/skills/agent-execution-retrospective 這個 skill 資料夾安裝到 `~/.agents/skills/`。
+
 ## 🧭 Content-Led Interactive Web：網站由你的內容出發，不套模板
 
 一般叫 AI 做網站，它會先揀一個常見的版型，再把你的文字放進去。這個 skill 不會這樣做：它先了解讀者來到網站要做甚麼、你的內容想說甚麼，再決定網站的樣子和互動。
@@ -85,33 +110,17 @@ AI 剛做完、中途停下或做壞一件工作時，你說一句「檢討這�
 
 **不適合：** 修小 bug、只做網站上的單一元件、照抄現有網站的版面。
 
-## 安裝 skill
+**怎樣用：** 用平常說話的方式叫就可以，例如「用 Content-Led Interactive Web 設計一個新網站，內容在這個資料夾。」也可以直接指名：Claude Code 輸入 `/content-led-interactive-web`，Codex 輸入 `$content-led-interactive-web`。
 
-按你用的工具，把其中一句交給你的 AI agent：
+**安裝：** 把其中一句交給你的 AI agent。裝好後開一個新對話，輸入 `/`（Claude Code）或 `$`（Codex），清單見到 `content-led-interactive-web` 就是裝好了。
 
 - Claude Code：
 
-  > 請把 https://github.com/Adamchanadam/agentic-toolkit/tree/main/skills/ai-review-loop 這個 skill 資料夾安裝到 `~/.claude/skills/`。
+  > 請把 https://github.com/Adamchanadam/agentic-toolkit/tree/main/skills/content-led-interactive-web 這個 skill 資料夾安裝到 `~/.claude/skills/`。
 
 - Codex：
 
-  > 請把 https://github.com/Adamchanadam/agentic-toolkit/tree/main/skills/ai-review-loop 這個 skill 資料夾安裝到 `~/.agents/skills/`。
-
-要裝另一個 skill，把網址最後的 `ai-review-loop` 換成 `agent-execution-retrospective` 或 `content-led-interactive-web`。裝好後開一個新對話，輸入 `/`（Claude Code）或 `$`（Codex），清單見到該 skill 的名稱，就是裝好了。
-
-## 第一次使用 skill
-
-AI Review Loop 要輸入指令才會啟動，例如：
-
-- Claude Code：`/ai-review-loop 審查這份新聞稿，讀者是現有客戶。`
-- Codex：`$ai-review-loop 審查這份新聞稿，讀者是現有客戶。`
-
-另外兩個 skill 用平常說話的方式叫就可以，例如：
-
-- 「檢討這次 AI 執行有甚麼做錯，最多給兩項改善。」
-- 「用 Content-Led Interactive Web 設計一個新網站，內容在這個資料夾。」
-
-這兩個也可以直接指名：Claude Code 輸入 `/` 加 skill 名稱，Codex 輸入 `$` 加 skill 名稱。
+  > 請把 https://github.com/Adamchanadam/agentic-toolkit/tree/main/skills/content-led-interactive-web 這個 skill 資料夾安裝到 `~/.agents/skills/`。
 
 ## 回報問題
 
